@@ -1,0 +1,93 @@
+{
+  "projectType": "frontend",
+  "projectName": "BatteryForm — Inspección de Baterías",
+  "projectDescription": "A Progressive Web App (PWA) for offline-first industrial battery inspection, storing records locally in IndexedDB and syncing them automatically to Google Sheets when connectivity is restored.",
+  "theme": "almond",
+  "primaryColor": "#ee6d2c",
+  "lightColor": "#36aa55",
+  "darkColor": "#7ba7f0",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "installation"]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/inspection-form",
+              "features/battery-references",
+              "features/daily-history",
+              "features/offline-sync"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/environment-variables",
+              "configuration/google-apps-script",
+              "configuration/pwa-setup"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "architecture/overview",
+              "architecture/data-flow",
+              "architecture/service-worker"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Data Types",
+            "pages": [
+              "reference/battery-reference",
+              "reference/battery-record",
+              "reference/stored-record"
+            ]
+          },
+          {
+            "group": "Modules",
+            "pages": [
+              "reference/modules/database",
+              "reference/modules/sync",
+              "reference/modules/references",
+              "reference/modules/pwa"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Offline-first inspection form with IndexedDB local storage",
+    "Automatic background sync to Google Sheets via Google Apps Script",
+    "Battery reference management with custom voltage and weight ranges",
+    "Visual out-of-range field highlighting for measurements",
+    "Daily inspection history view",
+    "PWA installable on mobile and desktop (standalone mode)",
+    "Service Worker with Cache First (static assets) and Network First (API) strategies",
+    "Background Sync API integration for sync-on-reconnect",
+    "Exponential backoff retry logic (up to 3 attempts per record)"
+  ],
+  "publicApiSurface": [
+    "BatteryReference interface",
+    "BatteryRecord interface",
+    "StoredRecord interface",
+    "sendRecord(record: StoredRecord): Promise<SyncResult>",
+    "sendRecordsWithRetry(records: StoredRecord[], onProgress?): Promise<SyncResult[]>",
+    "startAutoSync(): void",
+    "stopAutoSync(): void",
+    "setCustomReferencesStorage(db): void",
+    "useOnlineStatus(): boolean",
+    "referencesDB",
+    "recordsDB"
+  ]
+}
